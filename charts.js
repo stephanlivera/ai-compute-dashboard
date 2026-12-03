@@ -488,7 +488,7 @@ function drawCds() {
   const host = document.getElementById("c-cds"); host.innerHTML = "";
   const rowH = 34, VW = 700, m = { t: 22, r: 190, b: 22, l: 150 };
   const VH = m.t + m.b + CDS.length * rowH, W = VW - m.l - m.r;
-  const svg = el("svg", { viewBox: `0 0 ${VW} ${VH}`, role: "img", "aria-label": "Bar chart of latest 5-year CDS spreads: CoreWeave 1,314 bps, Oracle 356, Nvidia 147.3, Meta 125, Amazon 100, Alphabet 95, Microsoft 53" }, host);
+  const svg = el("svg", { viewBox: `0 0 ${VW} ${VH}`, role: "img", "aria-label": "Bar chart of latest 5-year CDS spreads: CoreWeave 1,314 bps, Oracle 371, Nvidia 147.3, Meta 125, Amazon 100, Alphabet 95, Microsoft 53" }, host);
   const max = 1500, sx = v => m.l + (v / max) * W;
   [0, 250, 500, 750, 1000].forEach(v => {
     el("line", { x1: sx(v), x2: sx(v), y1: m.t - 4, y2: VH - m.b, stroke: v === 0 ? css("--axis") : css("--grid"), "shape-rendering": "crispEdges" }, svg);
@@ -557,7 +557,7 @@ function drawGpu() {
   const host = document.getElementById("c-gpu"); host.innerHTML = "";
   const VW = 760, VH = 340, m = { t: 16, r: 120, b: 28, l: 44 };
   const W = VW - m.l - m.r, H = VH - m.t - m.b;
-  const svg = el("svg", { viewBox: `0 0 ${VW} ${VH}`, role: "img", "aria-label": "Line chart of Silicon Data neocloud GPU rental price indices, mid-2025 to November 2026: H100, H200, B200 and B300 rising, A100 roughly flat" }, host);
+  const svg = el("svg", { viewBox: `0 0 ${VW} ${VH}`, role: "img", "aria-label": "Line chart of Silicon Data neocloud GPU rental price indices, mid-2025 to December 2026: H100, H200, B200 and B300 rising, A100 ticking up" }, host);
   const x0 = decYear(GPU_RANGE[0]), x1 = decYear(GPU_RANGE[1]);
   const { max: ymax, step: ystep } = niceMax(Math.max(8.01, ...GPU.flatMap(g => g.pts.map(p => p[1]))), 5);
   const sx = x => m.l + ((x - x0) / (x1 - x0)) * W, sy = v => m.t + H - (v / ymax) * H;
